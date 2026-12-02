@@ -1,137 +1,80 @@
 <h1 align="center">Tim Finch</h1>
 
-<p align="center"><strong>Building Agentic AI systems</strong></p>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/retro/banner-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/retro/banner-light.svg" /><img src="./assets/retro/banner-light.svg" width="100%" alt="Tim Finch, AI deployment engineer, press start" /></picture>
 
-<p align="center">AI Deployment Engineer building systems around real data.</p>
-
-<p align="center">AI engineering · data products · APIs · MCPs · AGENTS · automation · product systems</p>
+<p align="center"><strong>I help teams put AI to work, safely.</strong><br />Hi, I am Tim. I build AI tools that do real jobs, with a person always in charge.</p>
 
 <p align="center">
   <a href="https://www.linkedin.com/in/tim-finch00/">LinkedIn</a>
   &nbsp;·&nbsp; <a href="https://tfinch.dev/">Portfolio</a>
-  &nbsp;·&nbsp; <a href="https://peippo1.github.io/Peippo1/">Open the full project index ↗</a>
+  &nbsp;·&nbsp; <a href="https://finchworksstudio.lemonsqueezy.com">FinchWorks Studio</a>
 </p>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-banner-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-banner-light.svg" />
-  <img src="./assets/profile-banner-light.svg" width="100%" alt="Agentic AI systems made visible through evidence, data, APIs, and human decisions" />
-</picture>
+## Player status
 
-## What I build
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/retro/status-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/retro/status-light.svg" /><img src="./assets/retro/status-light.svg" width="100%" alt="Player 1, Tim Finch, class AI deployment engineer, with skill bars for AI engineering, data systems, APIs and MCP, product sense, and automation" /></picture>
 
-I turn emerging AI capabilities into practical software: Agent workflows, data pipelines, APIs, MCPs and interfaces that people can actually use. My work sits at the intersection of AI engineering, product development, and operational reliability.
+AI can do remarkable things, but a clever demo is not the same as something a team can rely on. My job is to close that gap. I build the practical parts around the AI: the data it reads, the tools it can use, the checks on its work, and the screens people use to review it. Everything is designed so you can see what the AI did and why, and so a person makes the final call.
 
-I care about the layer around the model — clear inputs, useful outputs, explicit constraints, observable behaviour, and a human who stays in control.
+If you are not technical, that is fine. I will explain things in plain words. If you are, the code is there to read.
 
-## Current build
-
-### [Nereid](https://github.com/Peippo1/Nereid) — evidence-backed delivery for coding agents
-
-Nereid turns a GitHub issue into a customer-run delivery with a reviewable evidence packet: the plan, changes, verification, risks, and a human decision. Repositories and credentials stay in the customer environment; Nereid records the trail and never merges.
-
-<p><a href="https://github.com/Peippo1/Nereid"><img src="https://img.shields.io/badge/technical_preview-111827?style=flat-square" alt="Technical preview" /></a> <a href="https://github.com/Peippo1/Nereid"><img src="https://img.shields.io/badge/human--in--the--loop-0f766e?style=flat-square" alt="Human in the loop" /></a></p>
-
-
-### [EvalKit](https://eval-kit-chi.vercel.app) - LLM EvalKit for prompts and agents.
-
-
-## Project index
-
-Twelve projects across agentic AI, data systems, APIs, automation, and interfaces. Each card links directly to the repository or live demo.
+## Level select
 
 <table>
 <tr>
 <td width="50%" valign="top">
-<a href="https://github.com/Peippo1/CityScope"><img src="./docs/assets/projects/map.svg" width="100%" alt="CityScope — geospatial intelligence map illustration" /></a>
-<h3><a href="https://github.com/Peippo1/CityScope">CityScope</a> <sup>ACTIVE</sup></h3>
-Evidence-grounded geospatial intelligence for London cycling.<br /><sub>Python · Gemini · MCP · Google Cloud</sub>
+<a href="https://github.com/Peippo1/Nereid"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/retro/card-nereid-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/retro/card-nereid-light.svg" /><img src="./assets/retro/card-nereid-light.svg" width="100%" alt="Nereid, stage 1-1" /></picture></a>
+<p><b><a href="https://github.com/Peippo1/Nereid">Nereid</a></b><br />AI assistants can now write code, but who checks their work? Nereid takes a task from a team's to-do list, lets an AI assistant do it, and hands back a clear report: what it planned, what it changed, how it was tested, and what could go wrong. A person reads it and decides. Nereid never approves anything on its own.</p>
 </td>
 <td width="50%" valign="top">
-<a href="https://github.com/Peippo1/cityscout-public"><img src="./docs/assets/projects/cityscout.svg" width="100%" alt="CityScout — trip planning illustration" /></a>
-<h3><a href="https://github.com/Peippo1/cityscout-public">CityScout</a> <sup>ACTIVE</sup></h3>
-Local-first travel planning with AI-generated itineraries.<br /><sub>SwiftUI · FastAPI · AI</sub>
+<a href="https://eval-kit-chi.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/retro/card-evalkit-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/retro/card-evalkit-light.svg" /><img src="./assets/retro/card-evalkit-light.svg" width="100%" alt="EvalKit, stage 1-2" /></picture></a>
+<p><b><a href="https://eval-kit-chi.vercel.app">EvalKit</a></b><br />When you change the instructions you give an AI, how do you know it did not get worse? EvalKit runs your AI through a set of test questions and shows what improved and what broke, before your customers find out.</p>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="https://github.com/Peippo1/CampaignForge-AI"><img src="./docs/assets/projects/campaignforge.svg" width="100%" alt="CampaignForge AI — campaign workflow illustration" /></a>
-<h3><a href="https://github.com/Peippo1/CampaignForge-AI">CampaignForge AI</a> <sup>PRODUCT</sup></h3>
-Campaign intelligence from structured briefs to copy and concepts.<br /><sub>Python · FastAPI · Spark · SQL</sub>
+<a href="https://github.com/Peippo1/CityScope"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/retro/card-cityscope-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/retro/card-cityscope-light.svg" /><img src="./assets/retro/card-cityscope-light.svg" width="100%" alt="CityScope, stage 2-1" /></picture></a>
+<p><b><a href="https://github.com/Peippo1/CityScope">CityScope</a></b><br />Plan a cycling or running route in London and find the good bits along the way: coffee, food, water refills and toilets. Every suggestion comes from real map data, not guesswork.</p>
 </td>
 <td width="50%" valign="top">
-<a href="https://github.com/Peippo1/Smart-Reply-Service"><img src="./docs/assets/projects/replycraft.svg" width="100%" alt="Smart Reply Service — message API illustration" /></a>
-<h3><a href="https://github.com/Peippo1/Smart-Reply-Service">Smart Reply Service</a> <sup>API</sup></h3>
-Channel-aware reply drafts with constraints and confidence scoring.<br /><sub>Python · FastAPI · LLMs</sub>
+<a href="https://github.com/Peippo1/CreatorOS"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/retro/card-creatoros-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/retro/card-creatoros-light.svg" /><img src="./assets/retro/card-creatoros-light.svg" width="100%" alt="CreatorOS, stage 2-2" /></picture></a>
+<p><b><a href="https://github.com/Peippo1/CreatorOS">CreatorOS</a></b><br />Give it a video transcript or some research and it hands a creator a growth plan: who the audience is, what to try next, and how to reuse what they have already made.</p>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="https://github.com/Peippo1/TrendNest"><img src="./docs/assets/projects/pipeline.svg" width="100%" alt="TrendNest — source to signal pipeline illustration" /></a>
-<h3><a href="https://github.com/Peippo1/TrendNest">TrendNest</a> <sup>EXPERIMENT</sup></h3>
-A pipeline for extracting, modelling, summarising, and visualising trends.<br /><sub>Python · SQL · BigQuery · Streamlit</sub>
+<a href="https://github.com/Peippo1/creatorkit-ai"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/retro/card-creatorkit-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/retro/card-creatorkit-light.svg" /><img src="./assets/retro/card-creatorkit-light.svg" width="100%" alt="CreatorKit AI, stage 3-1" /></picture></a>
+<p><b><a href="https://github.com/Peippo1/creatorkit-ai">CreatorKit AI</a></b><br />Paste in a draft post or idea before you publish. It tells you what works, what does not, and how to make it better.</p>
 </td>
 <td width="50%" valign="top">
-<a href="https://github.com/Peippo1/CreatorOS"><img src="./docs/assets/projects/creator.svg" width="100%" alt="CreatorOS — creator growth systems illustration" /></a>
-<h3><a href="https://github.com/Peippo1/CreatorOS">CreatorOS</a> <sup>PRODUCT</sup></h3>
-Structured growth packs from creator research and transcripts.<br /><sub>TypeScript · React · AI agents</sub>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<a href="https://github.com/Peippo1/creatorkit-ai"><img src="./docs/assets/projects/creator.svg" width="100%" alt="CreatorKit AI — content assessment illustration" /></a>
-<h3><a href="https://github.com/Peippo1/creatorkit-ai">CreatorKit AI</a> <sup>PRODUCT</sup></h3>
-Feedback that helps creators improve content before publishing.<br /><sub>Python · FastAPI · LLMs</sub>
-</td>
-<td width="50%" valign="top">
-<a href="https://github.com/Peippo1/Grand-Slam-Explorer"><img src="./docs/assets/projects/tennis.svg" width="100%" alt="Grand Slam Explorer — tennis court analytics illustration" /></a>
-<h3><a href="https://github.com/Peippo1/Grand-Slam-Explorer">Grand Slam Explorer</a> <sup>DASHBOARD</sup></h3>
-Interactive analytics across four major tennis tournaments.<br /><sub>Next.js · TypeScript · Recharts</sub>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<a href="https://github.com/Peippo1/SignalCalc"><img src="./docs/assets/projects/calculator.svg" width="100%" alt="SignalCalc — calculator interface illustration" /></a>
-<h3><a href="https://github.com/Peippo1/SignalCalc">SignalCalc</a> <sup>PRODUCT</sup></h3>
-An accessible, keyboard-first calculator with history and persistence.<br /><sub>React · JavaScript · Vite</sub>
-</td>
-<td width="50%" valign="top">
-<a href="https://github.com/Peippo1/DropWire"><img src="./docs/assets/projects/pipeline.svg" width="100%" alt="DropWire — connected automation pipeline illustration" /></a>
-<h3><a href="https://github.com/Peippo1/DropWire">DropWire</a> <sup>AUTOMATION</sup></h3>
-Syncs Raindrop.io bookmarks to Teams and Google Sheets.<br /><sub>Python · APIs · Google Sheets</sub>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<a href="https://github.com/Peippo1/Focus-Agent"><img src="./docs/assets/projects/evidence.svg" width="100%" alt="Focus Agent — tool-enabled assistant workflow illustration" /></a>
-<h3><a href="https://github.com/Peippo1/Focus-Agent">Focus Agent</a> <sup>AGENT</sup></h3>
-A containerised assistant for calculations, summaries, files, and workflows.<br /><sub>Python · FastAPI · LangChain · Docker</sub>
-</td>
-<td width="50%" valign="top">
-<a href="https://github.com/Peippo1/Nereid"><img src="./docs/assets/projects/evidence.svg" width="100%" alt="Nereid — evidence trail illustration" /></a>
-<h3><a href="https://github.com/Peippo1/Nereid">Nereid</a> <sup>ACTIVE</sup></h3>
-Customer-controlled delivery for coding agents with evidence at every step.<br /><sub>AI agents · delivery systems · human control</sub>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/retro/card-next-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/retro/card-next-light.svg" /><img src="./assets/retro/card-next-light.svg" width="100%" alt="Stage 3-2, locked: next build loading" /></picture>
+<p><b>Next build loading</b><br />Something new is in the works. Check back soon.</p>
 </td>
 </tr>
 </table>
 
-## How I like to build
+## How I like to work
 
-- Start with a real workflow and make the trade-offs visible.
-- Use structured outputs, tests, and explicit guardrails around AI behaviour.
-- Keep data, credentials, and approval boundaries clear.
-- Ship a small vertical slice, learn from it, then make the next version more durable.
+- **Start with a real problem.** I begin with how people actually work today, then add AI where it helps.
+- **Show my reasoning.** Choices and trade-offs are out in the open, so nothing is a black box.
+- **Check the AI's work.** Tests and guardrails catch mistakes before they reach people.
+- **Keep people in charge.** Private data stays private, and a human approves what matters.
+- **Start small.** Ship something that works, learn from it, then make it sturdier.
 
-## Tools I reach for
+## Inventory
 
-**AI & application:** OpenAI APIs · Gemini · LangChain · agent workflows · structured generation
+For the curious, here is what I build with.
 
-**Product & backend:** TypeScript · React · Next.js · SwiftUI · Python · FastAPI · Node.js
+**AI:** OpenAI APIs · Gemini · LangChain · AI agents (assistants that can take steps on their own)
 
-**Data & delivery:** SQL · Postgres · BigQuery · DuckDB · Spark · Streamlit · Docker · GitHub Actions
+**Apps and back-end:** TypeScript · React · Next.js · SwiftUI · Python · FastAPI · Node.js
 
-## FinchWorks Studio
+**Data and delivery:** SQL · Postgres · BigQuery · DuckDB · Spark · Streamlit · Docker · GitHub Actions
 
-I build developer-focused digital products and practical AI starter kits through [FinchWorks Studio](https://finchworksstudio.lemonsqueezy.com).
+## Continue?
+
+Want to talk about putting AI to work in your team, or just say hello? I would love to hear from you.
+
+<p align="center"><a href="https://www.linkedin.com/in/tim-finch00/">Connect on LinkedIn</a> · <a href="https://tfinch.dev/">Visit the portfolio</a> · <a href="https://finchworksstudio.lemonsqueezy.com">Browse FinchWorks Studio</a></p>
 
 <p align="center"><sub>Building in public, one useful system at a time.</sub></p>
