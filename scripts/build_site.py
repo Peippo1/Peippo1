@@ -1,87 +1,14 @@
 #!/usr/bin/env python3
 """Build the static profile page. Usage: build_site.py <docs-dir>
 
-Writes index.html (with the pixel skyline inlined as SVG) and favicon.svg.
-The stylesheet is hand-written in style.css next to it.
+Writes index.html and favicon.svg. The stylesheet is hand-written in style.css.
 """
 import sys
 from pathlib import Path
 
-U = 4                      # one "pixel" in the hero art
-W, H = 240, 112            # art size in pixels (960 x 448 viewBox)
-SKY_BANDS = 6              # stepped sky bands
-GROUND = H                 # buildings run to the bottom edge
-
-
-def lcg(seed):
-    while True:
-        seed = (seed * 1103515245 + 12345) & 0x7FFFFFFF
-        yield seed
-
-
-def rect(x, y, w, h, cls):
-    return f'<rect class="{cls}" x="{x * U}" y="{y * U}" width="{w * U}" height="{h * U}"/>'
-
-
-def sky():
-    """Stepped bands with a two-row checkerboard dither where each band meets the next."""
-    out = []
-    band_h = GROUND // SKY_BANDS + 1
-    for i in range(SKY_BANDS):
-        top = i * band_h
-        out.append(rect(0, top, W, band_h, f"s{i}"))
-        if i < SKY_BANDS - 1:
-            y = top + band_h
-            for row in range(2):
-                start = (row % 2)
-                for x in range(start, W, 2):
-                    out.append(rect(x, y - 1 + row, 1, 1, f"s{i + 1}" if row == 0 else f"s{i}"))
-    return "".join(out)
-
-
-def stars():
-    out, r = [], lcg(5)
-    for _ in range(34):
-        x = W * 55 // 100 + next(r) % (W * 45 // 100)   # right side only, clear of the headline
-        y = 14 + next(r) % 26
-        out.append(rect(x, y, 1, 1, "star"))
-    return "".join(out)
-
-
-def skyline():
-    out, r = [], lcg(23)
-    x = 0
-    while x < W:
-        bw = 9 + next(r) % 12
-        bh = 6 + next(r) % 20
-        top = GROUND - bh
-        cls = "b1" if (x // 7) % 2 else "b2"
-        out.append(rect(x, top, min(bw, W - x), bh, cls))
-        # windows: sparse, lit ones are warm
-        for wy in range(top + 3, GROUND - 3, 5):
-            for wx in range(x + 2, min(x + bw - 3, W - 2), 4):
-                v = next(r) % 100
-                if v < 14:
-                    out.append(rect(wx, wy, 2, 2, "win"))
-                elif v < 30:
-                    out.append(rect(wx, wy, 2, 2, "dim"))
-        x += bw
-    return "".join(out)
-
-
-def hero_svg():
-    return (f'<svg class="sky" viewBox="0 0 {W * U} {H * U}" preserveAspectRatio="xMidYMax slice" '
-            f'shape-rendering="crispEdges" aria-hidden="true" focusable="false">'
-            f'{sky()}{stars()}{skyline()}</svg>')
-
-
-FAVICON = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">'
-           '<rect width="16" height="16" fill="#161b33"/>'
-           '<rect x="2" y="9" width="3" height="5" fill="#2a3366"/><rect x="6" y="6" width="4" height="8" fill="#3a4580"/>'
-           '<rect x="11" y="8" width="3" height="6" fill="#2a3366"/>'
-           '<rect x="7" y="8" width="1" height="1" fill="#f3d9a4"/><rect x="8" y="11" width="1" height="1" fill="#f3d9a4"/>'
-           '<rect x="3" y="11" width="1" height="1" fill="#7fd1c1"/>'
-           '<rect x="2" y="3" width="1" height="1" fill="#eef0f8"/><rect x="12" y="2" width="1" height="1" fill="#eef0f8"/>'
+FAVICON = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">'
+           '<rect width="16" height="16" rx="4" fill="#1b1b19"/>'
+           '<circle cx="8" cy="8" r="4.5" fill="#f5e66b"/><circle cx="10.5" cy="5.5" r="2.5" fill="#1b1b19"/>'
            '</svg>')
 
 PAGE = """<!doctype html>
@@ -93,33 +20,52 @@ PAGE = """<!doctype html>
   <meta name="description" content="I help teams put AI to work, safely. Recent projects, how I work, and how to get in touch.">
   <meta name="color-scheme" content="dark light">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="fonts/PixelifySans.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="fonts/InstrumentSerif-Regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="hero">
-    @@SKY@@
-    <nav class="top" aria-label="Main">
-      <a class="mark" href="#top">Tim Finch</a>
+  <header class="top">
+    <a class="mark" href="#top">Tim Finch</a>
+    <nav aria-label="Main">
       <ul>
         <li><a href="#work">Work</a></li>
         <li><a href="#how">How I work</a></li>
         <li><a href="#hello">Say hello</a></li>
       </ul>
     </nav>
-    <div class="hero-copy" id="top">
-      <h1>Hi, I&rsquo;m Tim. I help teams put AI to work, safely.</h1>
-      <p class="lede">I build the tools, checks and review screens that let a team trust what an AI assistant does.</p>
-      <p class="actions">
-        <a class="btn primary" href="#work">See recent work</a>
-        <a class="btn" href="https://www.linkedin.com/in/tim-finch00/">Say hello on LinkedIn</a>
-      </p>
-    </div>
   </header>
 
   <main>
+    <div class="hero" id="top">
+      <div class="hero-copy">
+        <h1>I help teams put AI to work, <em>safely.</em></h1>
+        <p class="lede">Hi, I&rsquo;m Tim. I build the tools, checks and review screens that let a team trust what an AI assistant does.</p>
+        <p class="actions">
+          <a class="btn primary" href="#work">See recent work</a>
+          <a class="btn" href="https://www.linkedin.com/in/tim-finch00/">Say hello on LinkedIn</a>
+        </p>
+      </div>
+      <figure class="panel">
+        <div class="screen">
+          <p class="label">AI task report</p>
+          <p class="task">Add an export button to the orders page</p>
+          <ul class="checks">
+            <li><span>Plan written</span><span>done</span></li>
+            <li><span>Change made</span><span>done</span></li>
+            <li><span>Tests run</span><span>passed</span></li>
+            <li class="warn"><span>Risk: large exports may be slow</span><span>review</span></li>
+          </ul>
+        </div>
+        <div class="deck" aria-hidden="true">
+          <span class="knob"></span><span class="grille"></span>
+          <span class="key">Send back</span><span class="key go">Approve</span>
+        </div>
+        <figcaption>Illustration: the AI does the work, a person makes the call.</figcaption>
+      </figure>
+    </div>
+
     <section class="block" aria-labelledby="what">
-      <h2 id="what">Making AI something you can rely on</h2>
+      <h2 id="what">Making AI something <em>you can rely on.</em></h2>
       <div class="prose">
         <p>AI assistants can already write, search, summarize and take actions. What is still hard is trusting them with real work.</p>
         <p>That is the part I build. I connect the AI to the right data and tools, add checks that catch mistakes, and make screens where a person can see what happened and decide what happens next.</p>
@@ -128,7 +74,7 @@ PAGE = """<!doctype html>
     </section>
 
     <section class="block" id="work" aria-labelledby="work-h">
-      <h2 id="work-h">Recent work</h2>
+      <h2 id="work-h">Recent <em>work.</em></h2>
       <p class="intro">Five projects, each with a short plain-English summary first and the technical detail after.</p>
       <ol class="projects">
         <li class="project">
@@ -185,7 +131,7 @@ PAGE = """<!doctype html>
     </section>
 
     <section class="block" id="how" aria-labelledby="how-h">
-      <h2 id="how-h">How I work</h2>
+      <h2 id="how-h">How I <em>work.</em></h2>
       <dl class="principles">
         <div><dt>Start with a real problem.</dt><dd>I begin with how people actually work today, then add AI where it helps.</dd></div>
         <div><dt>Show my reasoning.</dt><dd>Choices and trade-offs are out in the open, so nothing is a black box.</dd></div>
@@ -196,7 +142,7 @@ PAGE = """<!doctype html>
     </section>
 
     <section class="block" aria-labelledby="tools-h">
-      <h2 id="tools-h">What I build with</h2>
+      <h2 id="tools-h">What I <em>build with.</em></h2>
       <dl class="tools">
         <div><dt>AI</dt><dd>OpenAI APIs, Gemini, LangChain, and AI agents (assistants that can take steps on their own)</dd></div>
         <div><dt>Apps and back-end</dt><dd>TypeScript, React, Next.js, SwiftUI, Python, FastAPI, Node.js</dd></div>
@@ -205,7 +151,7 @@ PAGE = """<!doctype html>
     </section>
 
     <section class="block hello" id="hello" aria-labelledby="hello-h">
-      <h2 id="hello-h">Say hello</h2>
+      <h2 id="hello-h">Say <em>hello.</em></h2>
       <p class="intro">Want to talk about putting AI to work in your team, or just swap ideas? I would love to hear from you.</p>
       <p class="actions">
         <a class="btn primary" href="https://www.linkedin.com/in/tim-finch00/">LinkedIn</a>
@@ -218,7 +164,7 @@ PAGE = """<!doctype html>
 
   <footer>
     <p>Building in public, one useful system at a time.</p>
-    <p class="fine">Set in Pixelify Sans and Atkinson Hyperlegible Next, both under the SIL Open Font License.</p>
+    <p class="fine">Set in Instrument Serif, Geist and Geist Mono, all under the SIL Open Font License.</p>
   </footer>
 </body>
 </html>
@@ -227,7 +173,7 @@ PAGE = """<!doctype html>
 
 def main():
     out = Path(sys.argv[1])
-    (out / "index.html").write_text(PAGE.replace("@@SKY@@", hero_svg()))
+    (out / "index.html").write_text(PAGE)
     (out / "favicon.svg").write_text(FAVICON)
 
 
